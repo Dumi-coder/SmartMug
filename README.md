@@ -1,6 +1,6 @@
 # SmartMug - IoT Smart Mug Holder
 
-A smart mug holder powered by an ESP32 that monitors drink temperature, level, and presence with a real-time dark bento web dashboard.
+A smart mug holder powered by an ESP32 that monitors drink temperature, level, and presence with a real-time  web dashboard.
 
 ## Hardware
 
