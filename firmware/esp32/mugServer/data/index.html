@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartMug</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <header>
+    <div class="logo">SmartMug</div>
+    <nav>
+      <a href="#" class="nav-link active" data-page="dashboard">Dashboard</a>
+      <a href="#" class="nav-link" data-page="settings">Settings</a>
+    </nav>
+    <div class="connection-status" id="connStatus">
+      <span class="system-badge" id="systemBadge">OFF</span>
+      <span class="status-dot"></span>
+      <span class="status-text">Connecting</span>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboard-page" class="page active">
+      <div class="bento-grid">
+        <div class="card card-temp" id="card-temp">
+          <div class="card-label">Temperature</div>
+          <div class="card-value" id="tempValue">--&deg;C</div>
+          <div class="card-sub" id="tempHumidity">Humidity: --%</div>
+          <div class="card-sub" id="tempRate">Rate: --</div>
+        </div>
+
+        <div class="card card-type" id="card-type">
+          <div class="card-label">Drink Type</div>
+          <div class="card-value" id="drinkType">--</div>
+          <div class="card-sub" id="initialTemp">Initial: --&deg;C</div>
+        </div>
+
+        <div class="card card-mug" id="card-mug">
+          <div class="card-label">Mug Status</div>
+          <div class="card-value" id="mugStatus">--</div>
+          <div class="card-sub" id="distValue">Distance: -- cm</div>
+        </div>
+
+        <div class="card card-level" id="card-level">
+          <div class="card-label">Drink Level</div>
+          <div class="card-value" id="levelValue">--%</div>
+          <div class="card-sub" id="levelDist">Sensor: -- cm</div>
+          <div class="level-bar">
+            <div class="level-fill" id="levelFill"></div>
+          </div>
+        </div>
+
+        <div class="card card-predict" id="card-predict">
+          <div class="card-label">Prediction</div>
+          <div class="card-value" id="predictValue">--</div>
+          <div class="card-sub" id="predictDetail">--</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings-page" class="page">
+      <div class="settings-container">
+        <div class="settings-group">
+          <h3>Temperature Thresholds</h3>
+          <div class="setting-row">
+            <label>Cold/Warm divider (&deg;C)</label>
+            <input type="number" id="set-drinkThreshold" step="0.5">
+          </div>
+          <div class="setting-row">
+            <label>Cold drink warning (&deg;C)</label>
+            <input type="number" id="set-coldWarn" step="0.5">
+          </div>
+          <div class="setting-row">
+            <label>Warm drink warning (&deg;C)</label>
+            <input type="number" id="set-warmWarn" step="0.5">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Distance Thresholds (cm)</h3>
+          <div class="setting-row">
+            <label>Empty platform distance</label>
+            <input type="number" id="set-platformDist" step="0.5">
+          </div>
+          <div class="setting-row">
+            <label>Mug detect distance</label>
+            <input type="number" id="set-mugDetectDist" step="0.5">
+          </div>
+          <div class="setting-row">
+            <label>Drink full distance</label>
+            <input type="number" id="set-drinkFullDist" step="0.5">
+          </div>
+          <div class="setting-row">
+            <label>Drink empty distance</label>
+            <input type="number" id="set-drinkEmptyDist" step="0.5">
+          </div>
+        </div>
+
+        <div class="settings-group">
+          <h3>Reminders</h3>
+          <div class="setting-row">
+            <label>Reminder interval (sec)</label>
+            <input type="number" id="set-reminderInterval">
+          </div>
+          <div class="setting-row">
+            <label>Buzzer duration (ms)</label>
+            <input type="number" id="set-buzzerDuration">
+          </div>
+          <div class="setting-row">
+            <label>Buzzer enabled</label>
+            <input type="checkbox" id="set-buzzerEnabled">
+          </div>
+          <div class="setting-row">
+            <label>LED enabled</label>
+            <input type="checkbox" id="set-ledEnabled">
+          </div>
+        </div>
+
+        <button class="btn-save" id="saveSettings">Save Settings</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/config.js"></script>
+  <script src="/js/notifications.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/settings.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
